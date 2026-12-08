@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ad251.gorbunova.calculator.ui.CalculatorController"
+            stylesheets="@calculator.css" styleClass="calculator">
+    <top>
+        <VBox spacing="4" styleClass="banner">
+            <Label text="Калькулятор вартості квіткової композиції"
+                   styleClass="title" wrapText="true"/>
+            <Label text="Оцінка в гривнях без податків, доставки, праці, знижок і списань."
+                   wrapText="true"/>
+        </VBox>
+    </top>
+    <center>
+        <ScrollPane fx:id="workspaceScroll" fitToWidth="true" fitToHeight="true"
+                    hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+            <VBox spacing="7" styleClass="workspace">
+                <Label text="Склад композиції" styleClass="section-title"/>
+                <FlowPane hgap="8" vgap="6">
+                    <VBox spacing="3">
+                        <Label text="Назва"/>
+                        <TextField fx:id="nameField" prefColumnCount="17" accessibleText="Назва"/>
+                    </VBox>
+                    <VBox spacing="3">
+                        <Label text="Кількість"/>
+                        <TextField fx:id="quantityField" accessibleText="Кількість"
+                                   prefColumnCount="7"/>
+                    </VBox>
+                    <VBox spacing="3">
+                        <Label text="Закупівельна ціна, грн"/>
+                        <TextField fx:id="unitCostField" accessibleText="Закупівельна ціна"
+                                   prefColumnCount="12"/>
+                    </VBox>
+                </FlowPane>
+                <FlowPane hgap="8" vgap="6">
+                    <Button text="Додати" onAction="#addItem"/>
+                    <Button text="Очистити поля позиції" onAction="#clearItem"/>
+                    <Button fx:id="removeButton" text="Видалити вибрану позицію"
+                            onAction="#removeItem"/>
+                </FlowPane>
+                <TableView fx:id="itemsTable" prefHeight="120" minHeight="90"
+                           VBox.vgrow="ALWAYS" accessibleText="Склад композиції">
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS"/>
+                    </columnResizePolicy>
+                    <placeholder><Label text="Позицій ще немає"/></placeholder>
+                </TableView>
+                <FlowPane hgap="8" vgap="6">
+                    <Label text="Пакування, грн"/>
+                    <TextField fx:id="packagingField" text="0" prefColumnCount="10"
+                               accessibleText="Пакування, гривні"/>
+                    <Label text="Націнка, %"/>
+                    <ComboBox fx:id="markupBox" accessibleText="Націнка, відсотки"/>
+                    <Button text="Розрахувати" onAction="#calculate" styleClass="primary"/>
+                    <Button text="Очистити введення" onAction="#clearInput"/>
+                </FlowPane>
+                <Label text="Останній успішний розрахунок" styleClass="section-title"/>
+                <Label fx:id="resultLabel" wrapText="true" minHeight="-Infinity"
+                       maxWidth="Infinity" text="Ще не виконано"/>
+                <BarChart fx:id="chart" prefHeight="185" minHeight="135" VBox.vgrow="ALWAYS"
+                          legendVisible="false" animated="false" accessibleText="Склад ціни">
+                    <xAxis><CategoryAxis animated="false"/></xAxis>
+                    <yAxis><NumberAxis label="грн" animated="false"/></yAxis>
+                </BarChart>
+                <Label text="Історія сеансу · суми у гривнях" styleClass="section-title"/>
+                <TableView fx:id="historyTable" prefHeight="145" minHeight="105" VBox.vgrow="ALWAYS"
+                           accessibleText="Історія розрахунків">
+                    <placeholder><Label text="Розрахунків ще немає"/></placeholder>
+                </TableView>
+            </VBox>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <VBox>
+            <FlowPane hgap="8" vgap="6" styleClass="history-actions">
+                <Button fx:id="detailsButton" text="Повний склад" onAction="#showDetails"/>
+                <Button fx:id="exportButton" text="Зберегти CSV" onAction="#exportHistory"/>
+            </FlowPane>
+            <Label fx:id="statusLabel" text="Історія зберігається лише в межах сеансу."
+                   wrapText="true" maxWidth="Infinity" styleClass="status"/>
+        </VBox>
+    </bottom>
+</BorderPane>

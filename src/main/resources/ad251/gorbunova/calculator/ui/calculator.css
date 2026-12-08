@@ -1,0 +1,11 @@
+.calculator { -fx-font-family: "Segoe UI"; -fx-font-size: 13px; }
+.calculator .banner { -fx-padding: 10 18; -fx-background-color: #e2eee7; }
+.calculator .title { -fx-font-size: 21px; -fx-font-weight: bold; }
+.calculator .workspace { -fx-padding: 9 18; -fx-background-color: #f7faf8; }
+.calculator .history-actions { -fx-padding: 6 18; -fx-background-color: #f7faf8; }
+.calculator .section-title { -fx-font-size: 15px; -fx-font-weight: bold; }
+.calculator .primary { -fx-background-color: #285b45; -fx-text-fill: white; }
+.calculator .primary:focused { -fx-border-color: #152f24; }
+.calculator .status { -fx-padding: 8 18; -fx-background-color: #e2eee7; }
+.calculator .status:error { -fx-text-fill: #8a2323; -fx-background-color: #fae9e7; }
+.calculator .default-color0.chart-bar { -fx-bar-fill: #527b68; }
